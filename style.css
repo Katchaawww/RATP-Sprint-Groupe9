@@ -1243,3 +1243,10 @@ footer {
 .ecran-quai .horaires > div {
     white-space: nowrap;
 }
+
+/* Séparation verticale des horaires */
+
+.ecran-quai .horaires > div + div {
+    border-left: 2px solid #887777;
+    padding-left: 40px;
+}
