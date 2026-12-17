@@ -66,6 +66,11 @@ async function recupererHoraires(station) {
         const passages = data.Siri.ServiceDelivery
             .StopMonitoringDelivery[0].MonitoredStopVisit || [];
 
+            passages.sort((a, b) =>
+    new Date(a.MonitoredVehicleJourney.MonitoredCall.ExpectedDepartureTime)
+    - new Date(b.MonitoredVehicleJourney.MonitoredCall.ExpectedDepartureTime)
+);
+
         passages.forEach(passage => {
             const metro = passage.MonitoredVehicleJourney;
 
