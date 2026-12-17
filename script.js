@@ -1,3 +1,56 @@
+// Bandeau trafic dynamique
+function actualiserBandeauTrafic(perturbations) {
+
+    const bandeau = document.getElementById("bandeauTrafic");
+    const etat = document.getElementById("etatTrafic");
+    const resume = document.getElementById("resumeTrafic");
+    const icone = document.getElementById("iconeTrafic");
+
+    if (!bandeau || !etat || !resume || !icone) return;
+
+    bandeau.classList.remove(
+        "trafic-fluide",
+        "trafic-perturbe",
+        "trafic-interrompu",
+        "trafic-indisponible"
+    );
+
+    if (perturbations === null) {
+
+        bandeau.classList.add("trafic-indisponible");
+
+        etat.textContent = "Trafic indisponible";
+        resume.textContent = "Impossible de récupérer les informations.";
+        icone.textContent = "?";
+
+    } else if (perturbations.length === 0) {
+
+        bandeau.classList.add("trafic-fluide");
+
+        etat.textContent = "Trafic fluide";
+        resume.textContent = "Aucune perturbation en cours signalée.";
+        icone.textContent = "✓";
+
+    } else if (perturbations.some(p =>
+        p.severity?.effect === "NO_SERVICE"
+    )) {
+
+        bandeau.classList.add("trafic-interrompu");
+
+        etat.textContent = "Interruption signalée";
+        resume.textContent = "Consultez les informations trafic.";
+        icone.textContent = "×";
+
+    } else {
+
+        bandeau.classList.add("trafic-perturbe");
+
+        etat.textContent = "Trafic perturbé";
+        resume.textContent = "Des perturbations sont en cours.";
+        icone.textContent = "!";
+    }
+}
+
 // Informations trafic
 async function recupererTrafic() {
     const trafic = document.getElementById("trafic");
@@ -374,6 +427,78 @@ async function recupererEquipements(station) {
 
 
 // Plan de la ligne 12
+// Plan horizontal dynamique de la ligne 12
+async function ajouterCorrespondancesPlan(id, bloc) {
+
+    const couleurs = {
+        "1": "#FFCD00",
+        "2": "#003CA6",
+        "3": "#837902",
+        "3bis": "#6EC4E8",
+        "4": "#BE418D",
+        "5": "#FF7E2E",
+        "6": "#6ECA97",
+        "7": "#FA9ABA",
+        "7bis": "#6ECA97",
+        "8": "#E19BDF",
+        "9": "#B6BD00",
+        "10": "#C9910D",
+        "11": "#704B1C",
+        "13": "#6EC4E8",
+        "14": "#62259D",
+        "A": "#E2231A",
+        "B": "#5291CE",
+        "C": "#FFCE00",
+        "D": "#00814F",
+        "E": "#C04191"
+    };
+
+    try {
+
+        const response = await fetch(
+            "/api/correspondances?station=stop_area:IDFM:" + id
+        );
+
+        if (!response.ok) return;
+
+        const data = await response.json();
+
+        const lignes = (data.lines || []).filter(ligne =>
+            ligne.id !== "line:IDFM:C01382" &&
+            ["Métro", "RER", "Tramway", "Train"].includes(
+                ligne.commercial_mode?.name
+            )
+        );
+
+        const conteneur = document.createElement("div");
+        conteneur.className = "correspondances-plan";
+
+        lignes.forEach(ligne => {
+
+            const pastille = document.createElement("span");
+
+            pastille.className = "pastille-ligne";
+            pastille.textContent = ligne.code;
+
+            pastille.style.backgroundColor =
+                couleurs[ligne.code] || "#64748b";
+
+            if (["1", "3bis", "6", "7", "7bis", "8",
+                 "9", "10", "13", "C"].includes(ligne.code)) {
+
+                pastille.style.color = "#14263e";
+            }
+
+            conteneur.appendChild(pastille);
+        });
+
+        bloc.appendChild(conteneur);
+
+    } catch (error) {
+
+        console.error(error);
+    }
+}
 async function recupererPlan(station) {
 
     const plan = document.getElementById("plan");
@@ -388,9 +513,10 @@ async function recupererPlan(station) {
         73640, 71138, 71139, 73641, 71125,
         71113, 71091, 71075, 71045, 70990,
         70671
-    ];
+    ].reverse();
 
     try {
+
         const response = await fetch("/api/stations");
 
         if (!response.ok) {
@@ -401,44 +527,63 @@ async function recupererPlan(station) {
 
         plan.textContent = "";
 
-        ordre.forEach((id, index) => {
+        // Trouver la position de la station actuelle
+        const position = ordre.indexOf(Number(station));
+
+        if (position === -1) {
+            plan.textContent = "Station introuvable";
+            return;
+        }
+
+        // Sélectionner les 7 stations à afficher
+        const debut = Math.max(
+            0,
+            Math.min(position - 3, ordre.length - 7)
+        );
+
+        const stationsVisibles = ordre.slice(
+            debut,
+            debut + 7
+        );
+
+        // Création des stations sur le plan
+        stationsVisibles.forEach(id => {
 
             const arret = data.stop_areas.find(
                 a => a.id === "stop_area:IDFM:" + id
             );
 
-            if (arret) {
+            if (!arret) return;
 
-                const bloc = document.createElement("div");
-                bloc.className = "arret-plan";
+            const bloc = document.createElement("div");
+            bloc.className = "arret-plan";
 
-                const point = document.createElement("div");
-                point.className = "point-station";
+            const point = document.createElement("div");
+            point.className = "point-station";
 
-                const nom = document.createElement("p");
-                nom.textContent = arret.name;
+            const nom = document.createElement("p");
+            nom.textContent = arret.name;
 
-                const rangee = Math.floor(index / 11);
-                const colonne = index % 11;
+            // Mise en évidence de la station actuelle
+            if (id === Number(station)) {
 
-                bloc.style.gridRow = rangee + 1;
+                bloc.classList.add("station-active");
 
-                bloc.style.gridColumn =
-                    rangee % 2 === 0 ? colonne + 1 : 11 - colonne;
+                const indication = document.createElement("span");
 
-                if (id == station) {
+                indication.className = "position-actuelle";
+                indication.textContent = "Vous êtes ici";
 
-                    bloc.classList.add("station-active");
-
-                    nom.textContent += " — Vous êtes ici";
-                }
-
-                bloc.appendChild(point);
-                bloc.appendChild(nom);
-
-                plan.appendChild(bloc);
+                nom.appendChild(indication);
             }
-        });
+
+           bloc.appendChild(point);
+bloc.appendChild(nom);
+
+plan.appendChild(bloc);
+
+ajouterCorrespondancesPlan(id, bloc);
+});
 
     } catch (error) {
 

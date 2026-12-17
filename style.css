@@ -461,3 +461,315 @@ footer {
         font-size: 24px;
     }
 }
+
+/* ================================= */
+/* ÉCRAN PLAN ET TRAFIC              */
+/* ================================= */
+
+.page-plan {
+    background-color: #f1f3f5;
+    color: #14263e;
+}
+
+/* En-tête */
+
+.page-plan header {
+    background-color: #14263e;
+    color: white;
+    border-bottom: none;
+}
+
+.page-plan .logo-metro {
+    color: white;
+    border-color: white;
+}
+
+.page-plan .titre-station h1 {
+    color: white;
+}
+
+.page-plan #directionStation {
+    color: #cbd5e1;
+}
+
+.page-plan #horloge {
+    background: transparent;
+    color: white;
+}
+
+/* Contenu principal */
+
+.page-plan #ecranPlan {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 25px 3%;
+    background-color: #f1f3f5;
+}
+
+/* Bandeau trafic */
+
+.page-plan .bandeau-trafic {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background-color: white;
+    border-radius: 15px;
+    padding: 20px 25px;
+    border-left: 8px solid #94a3b8;
+}
+
+.page-plan .icone-trafic {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #64748b;
+    color: white;
+    border-radius: 50%;
+    font-size: 30px;
+    flex-shrink: 0;
+}
+
+.page-plan .bandeau-trafic h2 {
+    margin: 0;
+    font-size: 26px;
+}
+
+.page-plan .bandeau-trafic p {
+    margin: 5px 0 0;
+    font-size: 18px;
+    color: #475569;
+}
+
+.page-plan .temps-reel {
+    margin-left: auto;
+    font-size: 16px;
+    color: #64748b;
+}
+
+/* Carte du plan */
+
+.page-plan .carte-plan {
+    background-color: white;
+    border-radius: 15px;
+    padding: 25px 30px;
+}
+
+.page-plan .carte-plan h2 {
+    margin: 0 0 20px;
+    font-size: 28px;
+}
+
+.page-plan .directions-plan {
+    display: flex;
+    justify-content: space-between;
+    color: #00643c;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+/* Plan horizontal */
+
+.page-plan #plan {
+    display: flex;
+    align-items: stretch;
+    padding: 15px 0;
+    gap: 0;
+}
+
+.page-plan .arret-plan {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    height: 200px;
+    padding: 0;
+    text-align: center;
+}
+
+/* Ligne verte */
+
+.page-plan .arret-plan::before {
+    content: "";
+    position: absolute;
+    top: 96px;
+    left: 0;
+    width: 100%;
+    height: 8px;
+    background-color: #00643c;
+}
+
+/* Supprimer les anciennes lignes verticales */
+
+.page-plan .arret-plan::after {
+    display: none;
+}
+
+/* Points des stations */
+
+.page-plan .point-station {
+    position: absolute;
+    top: 100px;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 26px;
+    height: 26px;
+    box-sizing: border-box;
+    background-color: white;
+    border: 5px solid #00643c;
+    border-radius: 50%;
+    z-index: 1;
+}
+
+/* Noms des stations */
+
+.page-plan .arret-plan p {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    margin: 0;
+    padding: 0 5px;
+    box-sizing: border-box;
+    font-size: clamp(12px, 1.4vw, 23px);
+    font-weight: bold;
+    overflow-wrap: break-word;
+}
+
+/* Alterner les noms au-dessus et en dessous */
+
+.page-plan .arret-plan:nth-child(odd) p {
+    bottom: 125px;
+}
+
+.page-plan .arret-plan:nth-child(even) p {
+    top: 125px;
+}
+
+/* Station actuelle */
+
+.page-plan .station-active .point-station {
+    width: 38px;
+    height: 38px;
+    background-color: #2563eb;
+    border-color: #2563eb;
+    outline: 4px solid #bfdbfe;
+    outline-offset: 4px;
+}
+
+.page-plan .station-active p {
+    color: #2563eb;
+}
+
+/* Indication Vous êtes ici */
+
+.page-plan .position-actuelle {
+    display: block;
+    font-size: 14px;
+    color: #2563eb;
+    margin-top: 5px;
+}
+
+/* Blocs inférieurs */
+
+.page-plan .informations-plan {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    flex: 1;
+}
+
+.page-plan .carte-information {
+    background-color: white;
+    border-radius: 15px;
+    padding: 25px;
+    min-width: 0;
+}
+
+.page-plan .carte-information h2 {
+    margin: 0 0 20px;
+    font-size: 28px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+/* Prochains métros */
+
+.page-plan .passages-plan {
+    padding: 12px 0;
+}
+
+.page-plan .passages-plan + .passages-plan {
+    border-top: 1px solid #e2e8f0;
+}
+
+.page-plan .passages-plan h3 {
+    margin: 0;
+    font-size: 20px;
+    color: #64748b;
+}
+
+.page-plan .horaires-plan {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-top: 10px;
+}
+
+.page-plan .horaires-plan p {
+    margin: 0;
+    font-size: clamp(24px, 3vw, 48px);
+    font-weight: bold;
+    color: #00643c;
+}
+
+.page-plan .horaires-plan p:nth-child(2) {
+    font-size: clamp(20px, 2vw, 32px);
+    color: #64748b;
+}
+
+/* Informations trafic */
+
+.page-plan #trafic {
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+.page-plan #trafic > div {
+    padding: 12px 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.page-plan #trafic h3 {
+    margin: 0 0 8px;
+    font-size: 22px;
+}
+
+.page-plan #trafic p {
+    margin: 5px 0;
+}
+
+/* Pied de page */
+
+.page-plan footer {
+    background-color: #14263e;
+    color: white;
+}
+
+/* Adaptation aux petits écrans */
+
+@media (max-width: 800px) {
+    .page-plan .informations-plan {
+        grid-template-columns: 1fr;
+    }
+
+    .page-plan .directions-plan {
+        font-size: 14px;
+    }
+
+    .page-plan .carte-plan {
+        padding: 15px;
+    }
+}
