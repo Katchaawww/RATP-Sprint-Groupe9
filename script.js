@@ -115,10 +115,10 @@ async function recupererHoraires(station) {
         const passages = data.Siri.ServiceDelivery
             .StopMonitoringDelivery[0].MonitoredStopVisit || [];
 
-            passages.sort((a, b) =>
-    new Date(a.MonitoredVehicleJourney.MonitoredCall.ExpectedDepartureTime)
-    - new Date(b.MonitoredVehicleJourney.MonitoredCall.ExpectedDepartureTime)
-);
+        passages.sort((a, b) =>
+            new Date(a.MonitoredVehicleJourney.MonitoredCall.ExpectedDepartureTime)
+            - new Date(b.MonitoredVehicleJourney.MonitoredCall.ExpectedDepartureTime)
+        );
 
         passages.forEach(passage => {
             const metro = passage.MonitoredVehicleJourney;
@@ -127,27 +127,44 @@ async function recupererHoraires(station) {
 
                 const destination = metro.DestinationName[0].value;
                 const heure = new Date(metro.MonitoredCall.ExpectedDepartureTime);
+
+                if (isNaN(heure.getTime())) {
+                    return;
+                }
+
                 const minutes = Math.max(0, Math.ceil((heure - new Date()) / 60000));
 
                 const texte = document.createElement("p");
-                texte.textContent = minutes + " min";
 
-                if (destination === "Mairie d'Aubervilliers") {
+                if (metro.MonitoredCall.VehicleAtStop === true) {
+                    texte.textContent = "À quai";
+                } else {
+                    texte.textContent = minutes + " min";
+                }
+
+                if (destination === "Mairie d'Aubervilliers" && quaiA.children.length < 2) {
                     quaiA.appendChild(texte);
                 }
 
-                if (destination === "Mairie d'Issy") {
+                if (destination === "Mairie d'Issy" && quaiB.children.length < 2) {
                     quaiB.appendChild(texte);
                 }
             }
         });
+
+        if (quaiA.children.length === 0) {
+            quaiA.textContent = "Aucun passage annoncé";
+        }
+
+        if (quaiB.children.length === 0) {
+            quaiB.textContent = "Aucun passage annoncé";
+        }
 
     } catch (error) {
         quaiA.textContent = "Horaires indisponibles";
         quaiB.textContent = "Horaires indisponibles";
     }
 }
-
 
 // Changement de station
 document.getElementById("station").addEventListener("change", function () {
