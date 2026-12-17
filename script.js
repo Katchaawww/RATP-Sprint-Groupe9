@@ -104,6 +104,7 @@ async function recupererHoraires(station) {
 document.getElementById("station").addEventListener("change", function () {
     recupererHoraires(this.value);
     recupererCorrespondances(this.value);
+    recupererSorties(this.value);
 });
 
 
@@ -146,4 +147,34 @@ async function recupererCorrespondances(station) {
     correspondances.textContent = "Correspondances indisponibles";
     console.error(error);
 }
+}
+async function recupererSorties(station) {
+    const sorties = document.getElementById("sorties");
+
+    try {
+        const response = await fetch("/api/sorties?station=" + station);
+
+        if (!response.ok) {
+            throw new Error("Erreur API");
+        }
+
+        const data = await response.json();
+
+        sorties.textContent = "";
+
+        data.forEach(sortie => {
+            const texte = document.createElement("p");
+
+            texte.textContent = sortie.accname;
+
+            sorties.appendChild(texte);
+        });
+
+        if (sorties.textContent === "") {
+            sorties.textContent = "Aucune sortie référencée";
+        }
+
+    } catch (error) {
+        sorties.textContent = "Sorties indisponibles";
+    }
 }
