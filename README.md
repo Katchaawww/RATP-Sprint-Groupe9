@@ -1,60 +1,75 @@
-# Sprint 2 - Station RATP - Groupe 9
+# Station RATP — Ligne 12
 
 ## Présentation du projet
 
-Ce projet est réalisé dans le cadre d'un sprint étudiant à HETIC.
+Projet étudiant réalisé dans le cadre d'un sprint HETIC.
 
-L'objectif est de créer un dispositif d'information voyageur pour les 31 stations de la ligne 12 du métro parisien, en utilisant les données officielles d'Île-de-France Mobilités.
+L'objectif est de concevoir une interface d'information voyageurs
+pour les stations de la ligne 12 du métro parisien, reliant
+Mairie d'Aubervilliers à Mairie d'Issy.
 
 ## Fonctionnalités
 
-- Sélection d'une station de la ligne 12.
-- Affichage des prochains passages en temps réel dans les deux directions.
-- Actualisation automatique des horaires toutes les 60 secondes.
-- Affichage du plan de la ligne.
-- Affichage des perturbations et des travaux.
-- Affichage des correspondances.
-- Affichage des sorties.
-- Affichage de l'état des ascenseurs.
-- Navigation entre les quatre écrans.
+- Sélection parmi les 31 stations de la ligne 12.
+- Affichage des prochains métros en temps réel.
+- Écran quai A : direction Mairie d'Aubervilliers.
+- Écran quai B : direction Mairie d'Issy.
+- Plan dynamique autour de la station sélectionnée.
+- Informations sur les perturbations du trafic.
+- Affichage des correspondances ferroviaires.
+- Informations sur les sorties de station.
+- État des ascenseurs.
+- Gestion des terminus.
+- Gestion indicative de la fin de service.
+- Actualisation automatique des données principales.
 
 ## Technologies utilisées
 
-- HTML : structure des écrans.
-- CSS : mise en forme.
-- JavaScript : récupération et affichage des données.
-- Node.js : gestion des requêtes vers les API côté serveur.
-- Git et GitHub : gestion du code source.
-- Vercel : hébergement du site.
-- Figma : conception des maquettes.
+- HTML5
+- CSS3
+- JavaScript
+- Node.js
+- API PRIM — Île-de-France Mobilités
+- API Navitia
+- Figma
+- Git et GitHub
+- Vercel
 
-## Sources des données
+## Architecture du projet
 
-Les données proviennent de la plateforme PRIM et de l'Open Data d'Île-de-France Mobilités.
-
-- Horaires en temps réel : API Stop Monitoring.
-- Stations, correspondances et trafic : API Navitia.
-- Sorties : référentiel des arrêts et des accès.
-- Équipements : données sur l'état des ascenseurs.
+- index.html : sélection de la station et des écrans.
+- quai-a.html : prochains métros direction Aubervilliers.
+- quai-b.html : prochains métros direction Issy.
+- plan.html : plan de ligne et informations trafic.
+- station.html : informations sur la station.
+- script.js : récupération et traitement des données.
+- style.css : mise en forme des interfaces.
+- api/ : routes serveur permettant d'interroger les API.
 
 ## Sécurité
 
-Les clés API sont stockées dans les variables d'environnement de Vercel. Elles ne sont pas directement accessibles depuis le navigateur.
+La clé API PRIM est stockée dans une variable
+d'environnement PRIM_KEY côté serveur.
 
-Les requêtes vers les API sont effectuées côté serveur.
+Elle n'est pas exposée dans le code JavaScript client.
 
-## Lancement du projet
+## Déploiement
 
-Le projet est accessible directement depuis un navigateur :
+Le projet est hébergé sur Vercel.
 
-https://ratp-sprint-groupe9.vercel.app
+## Limites actuelles
 
-Pour récupérer le projet en local :
+- Le plan affiche sept stations autour de la station sélectionnée.
+- Les informations dépendent de la disponibilité des API.
+- La fin de service repose sur les horaires généraux de la ligne.
+- Les services à proximité ne sont pas intégrés.
 
-`git clone https://github.com/Katchaawww/RATP-Sprint-Groupe9.git`
+## Sources des données
 
-Pour faire fonctionner les API en local, il est nécessaire de configurer les variables d'environnement contenant les clés API et d'utiliser un environnement compatible avec les fonctions serveur de Vercel.
+https://prim.iledefrance-mobilites.fr/
 
 ## Mention légale
 
-Projet étudiant HETIC, non affilié à la RATP ni à Île-de-France Mobilités.
+Projet étudiant HETIC, non affilié à la RATP
+ni à Île-de-France Mobilités.
+
