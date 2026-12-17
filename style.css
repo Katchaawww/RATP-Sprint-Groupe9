@@ -793,3 +793,136 @@ footer {
     font-weight: bold;
     color: white;
 }
+
+/* Couleurs du bandeau trafic */
+
+.page-plan .bandeau-trafic.trafic-fluide {
+    border-left-color: #00643c;
+}
+
+.page-plan .trafic-fluide .icone-trafic {
+    background-color: #00643c;
+}
+
+.page-plan .trafic-fluide h2 {
+    color: #00643c;
+}
+
+.page-plan .bandeau-trafic.trafic-perturbe {
+    border-left-color: #ea580c;
+}
+
+.page-plan .trafic-perturbe .icone-trafic {
+    background-color: #ea580c;
+}
+
+.page-plan .trafic-perturbe h2 {
+    color: #ea580c;
+}
+
+.page-plan .bandeau-trafic.trafic-interrompu {
+    border-left-color: #dc2626;
+}
+
+.page-plan .trafic-interrompu .icone-trafic {
+    background-color: #dc2626;
+}
+
+.page-plan .trafic-interrompu h2 {
+    color: #dc2626;
+}
+
+/* Optimisation de la hauteur de l'écran Plan */
+
+.page-plan #ecranPlan {
+    padding: 15px 2%;
+    gap: 15px;
+}
+
+/* Bandeau trafic */
+
+.page-plan .bandeau-trafic {
+    padding: 12px 20px;
+}
+
+/* Carte du plan */
+
+.page-plan .carte-plan {
+    padding: 18px 25px;
+}
+
+.page-plan .carte-plan h2 {
+    margin-bottom: 10px;
+}
+
+.page-plan #plan {
+    padding: 5px 0;
+}
+
+/* Réduire la hauteur du plan horizontal */
+
+.page-plan .arret-plan {
+    height: 160px;
+}
+
+.page-plan .arret-plan::before {
+    top: 76px;
+}
+
+.page-plan .point-station {
+    top: 80px;
+}
+
+/* Repositionner les noms */
+
+.page-plan .arret-plan:nth-child(odd) p {
+    bottom: 105px;
+}
+
+.page-plan .arret-plan:nth-child(even) p {
+    top: 105px;
+}
+
+/* Repositionner les correspondances */
+
+.page-plan .arret-plan:nth-child(odd) .correspondances-plan {
+    top: 105px;
+}
+
+.page-plan .arret-plan:nth-child(even) .correspondances-plan {
+    bottom: 105px;
+}
+
+/* Cartes inférieures */
+
+.page-plan .informations-plan {
+    gap: 15px;
+}
+
+.page-plan .carte-information {
+    padding: 18px 25px;
+}
+
+.page-plan .carte-information h2 {
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+}
+
+.page-plan .passages-plan {
+    padding: 8px 0;
+}
+
+.page-plan #trafic {
+    max-height: 220px;
+    overflow-y: auto;
+}
+
+/* Masquer la barre de défilement du trafic */
+
+.page-plan #trafic {
+    scrollbar-width: none;
+}
+
+.page-plan #trafic::-webkit-scrollbar {
+    display: none;
+}

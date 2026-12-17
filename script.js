@@ -66,10 +66,29 @@ async function recupererTrafic() {
 
         const data = await response.json();
 
-        const perturbations = data.disruptions.filter(
-            perturbation => perturbation.status === "active"
+        // Exclure les incidents liés aux équipements
+const perturbationsCirculation = data.disruptions.filter(
+    perturbation => {
+
+        const message = (perturbation.messages || [])
+            .map(m => m.text || "")
+            .join(" ")
+            .toLowerCase();
+
+        return !(
+            message.includes("ascenseur") ||
+            message.includes("escalator") ||
+            message.includes("escalier mécanique")
         );
-        actualiserBandeauTrafic(perturbations);
+    }
+);
+
+// Récupérer les perturbations en cours
+const perturbations = perturbationsCirculation.filter(
+    perturbation => perturbation.status === "active"
+);
+
+actualiserBandeauTrafic(perturbations);
 
         const resume = perturbations.length > 0
             ? "Des perturbations sont en cours sur la ligne ou ses stations."
@@ -82,16 +101,32 @@ async function recupererTrafic() {
 
         trafic.textContent = "";
 
-        const identifiants = new Set();
+        const messagesAffiches = new Set();
 
-        data.disruptions.forEach(perturbation => {
+perturbationsCirculation.forEach(perturbation => {
 
-            // Éviter les doublons
-            if (identifiants.has(perturbation.id)) {
-                return;
-            }
+    // Récupérer le message
+    const texte = (perturbation.messages || [])
+        .map(m => m.text || "")
+        .join(" ")
+        .replace(/<[^>]*>/g, "")
+        .replace(/\s+/g, " ")
+        .trim()
+        .toLowerCase();
 
-            identifiants.add(perturbation.id);
+    // Prendre en compte les dates et le statut
+    const cle = JSON.stringify([
+        texte || perturbation.id,
+        perturbation.status,
+        perturbation.application_periods || []
+    ]);
+
+    // Éviter les doublons
+    if (messagesAffiches.has(cle)) {
+        return;
+    }
+
+    messagesAffiches.add(cle);
 
             const bloc = document.createElement("div");
 
@@ -136,7 +171,7 @@ async function recupererTrafic() {
             trafic.appendChild(bloc);
         });
 
-        if (data.disruptions.length === 0) {
+        if (perturbationsCirculation.length === 0) {
             trafic.textContent = "Aucune perturbation";
         }
 
@@ -630,7 +665,43 @@ function ouvrirEcran(page) {
         page + "?station=" + encodeURIComponent(station);
 }
 
+// Défilement automatique des informations trafic
+function defilerTrafic() {
 
+    const trafic = document.getElementById("trafic");
+
+    if (!trafic) return;
+
+    let pause = 0;
+
+    setInterval(() => {
+
+        const hauteurMax =
+            trafic.scrollHeight - trafic.clientHeight;
+
+        if (hauteurMax <= 0) return;
+
+        if (pause > 0) {
+            pause--;
+            return;
+        }
+
+        if (trafic.scrollTop >= hauteurMax - 1) {
+
+            trafic.scrollTop = 0;
+            pause = 100;
+
+        } else {
+
+            trafic.scrollTop += 1;
+
+            if (trafic.scrollTop >= hauteurMax - 1) {
+                pause = 100;
+            }
+        }
+
+    }, 40);
+}
 // Initialisation selon la page ouverte
 async function initialiserPage() {
 
@@ -638,6 +709,10 @@ async function initialiserPage() {
     afficherHeure();
 
     setInterval(afficherHeure, 1000);
+
+    if (document.body.classList.contains("page-plan")) {
+    defilerTrafic();
+}
 
 
     // Page d'accueil
