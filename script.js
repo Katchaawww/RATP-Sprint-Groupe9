@@ -316,22 +316,36 @@ async function recupererPlan(station) {
 
         plan.textContent = "";
 
-        ordre.forEach(id => {
+        ordre.forEach((id, index) => {
             const arret = data.stop_areas.find(
                 a => a.id === "stop_area:IDFM:" + id
             );
 
             if (arret) {
-                const texte = document.createElement("p");
-                texte.textContent = arret.name;
+                const bloc = document.createElement("div");
+                bloc.className = "arret-plan";
+
+                const point = document.createElement("div");
+                point.className = "point-station";
+
+                const nom = document.createElement("p");
+                nom.textContent = arret.name;
+
+                const rangee = Math.floor(index / 11);
+                const colonne = index % 11;
+
+                bloc.style.gridRow = rangee + 1;
+                bloc.style.gridColumn =
+                    rangee % 2 === 0 ? colonne + 1 : 11 - colonne;
 
                 if (id == station) {
-                    texte.style.fontWeight = "bold";
-                    texte.style.color = "#00643C";
-                    texte.textContent += " — Vous êtes ici";
+                    bloc.classList.add("station-active");
+                    nom.textContent += " — Vous êtes ici";
                 }
 
-                plan.appendChild(texte);
+                bloc.appendChild(point);
+                bloc.appendChild(nom);
+                plan.appendChild(bloc);
             }
         });
 
