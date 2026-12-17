@@ -649,7 +649,10 @@ async function ajouterCorrespondancesPlan(id, bloc) {
         "B": "#5291CE",
         "C": "#FFCE00",
         "D": "#00814F",
-        "E": "#C04191"
+        "E": "#C04191",
+"T2": "#BE418D",
+"T3a": "#FF7E2E",
+"T3b": "#00814F"
     };
 
     try {
