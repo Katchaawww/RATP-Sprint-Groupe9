@@ -926,3 +926,219 @@ footer {
 .page-plan #trafic::-webkit-scrollbar {
     display: none;
 }
+
+/* ================================= */
+/* ÉCRAN INFORMATIONS STATION        */
+/* ================================= */
+
+.page-station {
+    background-color: #f1f3f5;
+    color: #14263e;
+}
+
+/* En-tête */
+
+.page-station header {
+    background-color: #14263e;
+    color: white;
+    border-bottom: none;
+}
+
+.page-station .logo-metro {
+    color: white;
+    border-color: white;
+}
+
+.page-station .titre-station h1 {
+    color: white;
+}
+
+.page-station #directionStation {
+    color: #cbd5e1;
+}
+
+.page-station #horloge {
+    background: transparent;
+    color: white;
+}
+
+/* Contenu principal */
+
+.page-station #ecranStation {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 15px 2%;
+    background-color: #f1f3f5;
+}
+
+/* Cartes blanches */
+
+.page-station .carte-station {
+    background-color: white;
+    border-radius: 15px;
+    padding: 20px 25px;
+    min-width: 0;
+}
+
+.page-station .carte-station h2 {
+    margin: 0 0 15px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 28px;
+    color: #14263e;
+}
+
+/* Disposition des sorties et équipements */
+
+.page-station .grille-station {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    flex: 1;
+}
+
+/* Correspondances */
+
+.page-station #correspondances {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.page-station .ligne-correspondance {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 15px;
+    background-color: #f1f3f5;
+    border-radius: 10px;
+}
+
+.page-station .pastille-ligne {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 42px;
+    height: 42px;
+    padding: 0 5px;
+    box-sizing: border-box;
+    border-radius: 50%;
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+/* Sorties */
+
+.page-station .ligne-sortie {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 12px 0;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 22px;
+}
+
+.page-station .icone-sortie {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    background-color: #245db0;
+    color: white;
+    border-radius: 6px;
+    font-size: 22px;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+/* Équipements */
+
+.page-station .ligne-equipement {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 12px 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.page-station .icone-equipement {
+    font-size: 30px;
+}
+
+.page-station .details-equipement {
+    flex: 1;
+}
+
+.page-station .nom-equipement {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.page-station .etat-equipement {
+    font-size: 18px;
+    margin-top: 5px;
+}
+
+.page-station .equipement-disponible {
+    color: #00643c;
+}
+
+.page-station .equipement-indisponible {
+    color: #dc2626;
+}
+
+.page-station .equipement-inconnu {
+    color: #64748b;
+}
+
+/* Services à proximité */
+
+.page-station #services {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    gap: 20px;
+    font-size: 20px;
+}
+
+.page-station .service-station {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+}
+
+.page-station .icone-service {
+    font-size: 35px;
+    color: #245db0;
+}
+
+/* Pied de page */
+
+.page-station footer {
+    background-color: #14263e;
+    color: white;
+}
+
+/* Adaptation aux petits écrans */
+
+@media (max-width: 800px) {
+
+    .page-station .grille-station {
+        grid-template-columns: 1fr;
+    }
+
+    .page-station .carte-station {
+        padding: 15px;
+    }
+
+    .page-station .carte-station h2 {
+        font-size: 22px;
+    }
+}

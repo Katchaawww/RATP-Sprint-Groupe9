@@ -227,109 +227,42 @@ async function recupererStations() {
 
 
 // Horaires des métros
-async function recupererHoraires(station) {
-
-    const quaiA = document.getElementById("quaiA");
-    const quaiB = document.getElementById("quaiB");
-
-    if (!quaiA && !quaiB) return;
-    if (!station) return;
-
-    try {
-        const response = await fetch(
-            "/api/horaires?station=" + station
-        );
-
-        if (!response.ok) {
-            throw new Error("Erreur API");
-        }
-
-        const data = await response.json();
-
-        const passages = data.Siri.ServiceDelivery
-            .StopMonitoringDelivery[0].MonitoredStopVisit || [];
-
-        passages.sort((a, b) =>
-            new Date(a.MonitoredVehicleJourney.MonitoredCall.ExpectedDepartureTime)
-            - new Date(b.MonitoredVehicleJourney.MonitoredCall.ExpectedDepartureTime)
-        );
-
-        if (quaiA) quaiA.textContent = "";
-        if (quaiB) quaiB.textContent = "";
-
-        passages.forEach(passage => {
-
-            const metro = passage.MonitoredVehicleJourney;
-
-            if (metro.LineRef.value === "STIF:Line::C01382:") {
-
-                const destination = metro.DestinationName[0].value;
-
-                const heure = new Date(
-                    metro.MonitoredCall.ExpectedDepartureTime
-                );
-
-                if (isNaN(heure.getTime())) {
-                    return;
-                }
-
-                const minutes = Math.max(
-                    0,
-                    Math.ceil((heure - new Date()) / 60000)
-                );
-
-                const texte = document.createElement("p");
-
-                if (metro.MonitoredCall.VehicleAtStop === true) {
-                    texte.textContent = "À quai";
-                } else {
-                    texte.textContent = minutes + " min";
-                }
-
-                if (
-                    destination === "Mairie d'Aubervilliers"
-                    && quaiA
-                    && quaiA.children.length < 2
-                ) {
-                    quaiA.appendChild(texte);
-                }
-
-                if (
-                    destination === "Mairie d'Issy"
-                    && quaiB
-                    && quaiB.children.length < 2
-                ) {
-                    quaiB.appendChild(texte);
-                }
-            }
-        });
-
-        if (quaiA && quaiA.children.length === 0) {
-            quaiA.textContent = "Aucun passage annoncé";
-        }
-
-        if (quaiB && quaiB.children.length === 0) {
-            quaiB.textContent = "Aucun passage annoncé";
-        }
-
-    } catch (error) {
-
-        if (quaiA) quaiA.textContent = "Horaires indisponibles";
-        if (quaiB) quaiB.textContent = "Horaires indisponibles";
-
-        console.error(error);
-    }
-}
-
-
-// Correspondances
+// Correspondances de la station
 async function recupererCorrespondances(station) {
 
-    const correspondances = document.getElementById("correspondances");
+    const correspondances =
+        document.getElementById("correspondances");
 
     if (!correspondances) return;
 
+    const couleurs = {
+        "1": "#FFCD00",
+        "2": "#003CA6",
+        "3": "#837902",
+        "3bis": "#6EC4E8",
+        "4": "#BE418D",
+        "5": "#FF7E2E",
+        "6": "#6ECA97",
+        "7": "#FA9ABA",
+        "7bis": "#6ECA97",
+        "8": "#E19BDF",
+        "9": "#B6BD00",
+        "10": "#C9910D",
+        "11": "#704B1C",
+        "13": "#6EC4E8",
+        "14": "#62259D",
+        "A": "#E2231A",
+        "B": "#5291CE",
+        "C": "#FFCE00",
+        "D": "#00814F",
+        "E": "#C04191",
+        "T2": "#BE418D",
+        "T3a": "#FF7E2E",
+        "T3b": "#00814F"
+    };
+
     try {
+
         const response = await fetch(
             "/api/correspondances?station=stop_area:IDFM:" + station
         );
@@ -342,26 +275,54 @@ async function recupererCorrespondances(station) {
 
         correspondances.textContent = "";
 
-        data.lines.forEach(ligne => {
+        const lignes = (data.lines || []).filter(ligne =>
+            ligne.id !== "line:IDFM:C01382" &&
+            ["Métro", "RER", "Tramway", "Train"].includes(
+                ligne.commercial_mode?.name
+            )
+        );
 
-            if (ligne.id !== "line:IDFM:C01382") {
+        if (lignes.length === 0) {
 
-                const texte = document.createElement("p");
+            correspondances.textContent =
+                "Aucune correspondance ferroviaire";
 
-                texte.textContent =
-                    ligne.commercial_mode.name + " " + ligne.code;
-
-                correspondances.appendChild(texte);
-            }
-        });
-
-        if (correspondances.textContent === "") {
-            correspondances.textContent = "Aucune correspondance";
+            return;
         }
+
+        lignes.forEach(ligne => {
+
+            const bloc = document.createElement("div");
+            bloc.className = "ligne-correspondance";
+
+            const pastille = document.createElement("span");
+            pastille.className = "pastille-ligne";
+            pastille.textContent = ligne.code;
+
+            pastille.style.backgroundColor =
+                couleurs[ligne.code] || "#64748b";
+
+            if (["1", "3bis", "6", "7", "7bis",
+                 "8", "9", "10", "13", "C"].includes(ligne.code)) {
+
+                pastille.style.color = "#14263e";
+            }
+
+            const nom = document.createElement("span");
+
+            nom.textContent =
+                ligne.commercial_mode.name + " " + ligne.code;
+
+            bloc.appendChild(pastille);
+            bloc.appendChild(nom);
+
+            correspondances.appendChild(bloc);
+        });
 
     } catch (error) {
 
-        correspondances.textContent = "Correspondances indisponibles";
+        correspondances.textContent =
+            "Correspondances indisponibles";
 
         console.error(error);
     }
@@ -369,6 +330,7 @@ async function recupererCorrespondances(station) {
 
 
 // Sorties
+// Sorties de la station
 async function recupererSorties(station) {
 
     const sorties = document.getElementById("sorties");
@@ -376,6 +338,7 @@ async function recupererSorties(station) {
     if (!sorties) return;
 
     try {
+
         const response = await fetch(
             "/api/sorties?station=" + station
         );
@@ -388,18 +351,32 @@ async function recupererSorties(station) {
 
         sorties.textContent = "";
 
+        if (data.length === 0) {
+
+            sorties.textContent =
+                "Aucune sortie renseignée";
+
+            return;
+        }
+
         data.forEach(sortie => {
 
-            const texte = document.createElement("p");
+            const bloc = document.createElement("div");
+            bloc.className = "ligne-sortie";
 
-            texte.textContent = sortie.accname;
+            const icone = document.createElement("span");
+            icone.className = "icone-sortie";
+            icone.textContent = "↗";
 
-            sorties.appendChild(texte);
+            const nom = document.createElement("span");
+            nom.textContent =
+                sortie.accname || "Sortie non renseignée";
+
+            bloc.appendChild(icone);
+            bloc.appendChild(nom);
+
+            sorties.appendChild(bloc);
         });
-
-        if (sorties.textContent === "") {
-            sorties.textContent = "Aucune sortie référencée";
-        }
 
     } catch (error) {
 
@@ -411,6 +388,7 @@ async function recupererSorties(station) {
 
 
 // Équipements et ascenseurs
+// Équipements de la station
 async function recupererEquipements(station) {
 
     const equipements = document.getElementById("equipements");
@@ -418,6 +396,7 @@ async function recupererEquipements(station) {
     if (!equipements) return;
 
     try {
+
         const response = await fetch(
             "/api/equipements?station=" + station
         );
@@ -430,29 +409,70 @@ async function recupererEquipements(station) {
 
         equipements.textContent = "";
 
-        data.forEach(ascenseur => {
+        if (data.length === 0) {
 
-            const texte = document.createElement("p");
+            equipements.textContent =
+                "Aucun équipement renseigné";
 
-            if (ascenseur.liftstatus === "available") {
+            return;
+        }
 
-                texte.textContent = "Ascenseur : En service";
+        data.forEach((equipement, index) => {
 
-            } else if (ascenseur.liftstatus === "notavailable") {
+            const bloc = document.createElement("div");
+            bloc.className = "ligne-equipement";
 
-                texte.textContent = "Ascenseur : Indisponible";
+            const icone = document.createElement("span");
+            icone.className = "icone-equipement";
+            icone.textContent = "↕";
+
+            const details = document.createElement("div");
+            details.className = "details-equipement";
+
+            const nom = document.createElement("div");
+            nom.className = "nom-equipement";
+            nom.textContent = "Ascenseur " + (index + 1);
+
+            const etat = document.createElement("div");
+            etat.className = "etat-equipement";
+
+            const statut = document.createElement("span");
+            statut.className = "icone-equipement";
+
+            if (equipement.liftstatus === "available") {
+
+                etat.textContent = "En service";
+                etat.classList.add("equipement-disponible");
+
+                statut.textContent = "✓";
+                statut.classList.add("equipement-disponible");
+
+            } else if (equipement.liftstatus === "notavailable") {
+
+                etat.textContent = "Hors service";
+                etat.classList.add("equipement-indisponible");
+
+                statut.textContent = "×";
+                statut.classList.add("equipement-indisponible");
 
             } else {
 
-                texte.textContent = "Ascenseur : État inconnu";
+                etat.textContent = "État inconnu";
+                etat.classList.add("equipement-inconnu");
+
+                statut.textContent = "?";
+                statut.classList.add("equipement-inconnu");
             }
 
-            equipements.appendChild(texte);
-        });
+            details.appendChild(nom);
+            details.appendChild(etat);
 
-        if (data.length === 0) {
-            equipements.textContent = "Aucun ascenseur référencé";
-        }
+            bloc.appendChild(icone);
+            bloc.appendChild(details);
+            bloc.appendChild(statut);
+
+            equipements.appendChild(bloc);
+        });
 
     } catch (error) {
 

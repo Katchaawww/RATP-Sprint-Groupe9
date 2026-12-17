@@ -6,35 +6,74 @@
     <title>Métro ligne 12 - Informations station</title>
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
 
+<body class="page-station">
+
+    <!-- En-tête -->
     <header>
+
         <div class="logo-metro">M</div>
         <div class="logo-ligne">12</div>
 
         <div class="titre-station">
             <h1 id="nomStation">Métro ligne 12</h1>
+
             <div id="directionStation">
-                Informations station
+                Informations et services de la station
             </div>
         </div>
 
         <div id="horloge"></div>
+
     </header>
 
-    <section id="ecranStation">
 
-        <h2>Correspondances</h2>
-        <div id="correspondances">Chargement...</div>
+    <main id="ecranStation">
 
-        <h2>Sorties</h2>
-        <div id="sorties">Chargement...</div>
+        <!-- Correspondances -->
+        <section class="carte-station">
 
-        <h2>Équipements et accessibilité</h2>
-        <div id="equipements">Chargement...</div>
+            <h2>Correspondances</h2>
 
-    </section>
+            <div id="correspondances">
+                Chargement...
+            </div>
 
+        </section>
+
+
+        <!-- Sorties et équipements -->
+        <div class="grille-station">
+
+            <section class="carte-station">
+
+                <h2>Sorties de la station</h2>
+
+                <div id="sorties">
+                    Chargement...
+                </div>
+
+            </section>
+
+
+            <section class="carte-station">
+
+                <h2>Équipements</h2>
+
+                <div id="equipements">
+                    Chargement...
+                </div>
+
+            </section>
+
+        </div>
+
+
+
+    </main>
+
+
+    <!-- Mention obligatoire -->
     <footer>
         Projet étudiant HETIC, non affilié à la RATP
         ni à Île-de-France Mobilités
