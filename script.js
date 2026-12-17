@@ -109,3 +109,11 @@ document.getElementById("station").addEventListener("change", function () {
 // Lancement des fonctions
 recupererTrafic();
 recupererStations();
+
+setInterval(() => {
+    const station = document.getElementById("station").value;
+
+    if (station) {
+        recupererHoraires(station);
+    }
+}, 60000);
