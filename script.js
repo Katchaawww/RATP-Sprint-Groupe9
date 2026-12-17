@@ -44,3 +44,30 @@ async function recupererTrafic() {
 }
 
 recupererTrafic();
+async function recupererStations() {
+    const station = document.getElementById("station");
+
+    try {
+        const response = await fetch("/api/stations");
+
+        if (!response.ok) {
+            throw new Error("Erreur API");
+        }
+
+        const data = await response.json();
+
+        data.stop_areas.forEach(arret => {
+            const option = document.createElement("option");
+
+            option.value = arret.id;
+            option.textContent = arret.name;
+
+            station.appendChild(option);
+        });
+
+    } catch (error) {
+        console.error(error);
+    }
+}
+
+recupererStations();
