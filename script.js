@@ -105,6 +105,7 @@ document.getElementById("station").addEventListener("change", function () {
     recupererHoraires(this.value);
     recupererCorrespondances(this.value);
     recupererSorties(this.value);
+    recupererEquipements(this.value);
 });
 
 
@@ -176,5 +177,41 @@ async function recupererSorties(station) {
 
     } catch (error) {
         sorties.textContent = "Sorties indisponibles";
+    }
+}
+async function recupererEquipements(station) {
+    const equipements = document.getElementById("equipements");
+
+    try {
+        const response = await fetch("/api/equipements?station=" + station);
+
+        if (!response.ok) {
+            throw new Error("Erreur API");
+        }
+
+        const data = await response.json();
+
+        equipements.textContent = "";
+
+        data.forEach(ascenseur => {
+            const texte = document.createElement("p");
+
+            if (ascenseur.liftstatus === "available") {
+                texte.textContent = "Ascenseur : En service";
+            } else if (ascenseur.liftstatus === "notavailable") {
+                texte.textContent = "Ascenseur : Indisponible";
+            } else {
+                texte.textContent = "Ascenseur : État inconnu";
+            }
+
+            equipements.appendChild(texte);
+        });
+
+        if (data.length === 0) {
+            equipements.textContent = "Aucun ascenseur référencé";
+        }
+
+    } catch (error) {
+        equipements.textContent = "Équipements indisponibles";
     }
 }
