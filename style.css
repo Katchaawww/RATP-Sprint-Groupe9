@@ -1287,10 +1287,9 @@ footer {
 }
 
 /* Correspondances de la station sélectionnée */
-
 .page-plan .arret-plan.station-active .correspondances-plan {
     position: absolute;
-    top: 115px !important;
+    top: 0 !important;
     bottom: auto !important;
     left: 50%;
     transform: translateX(-50%);
