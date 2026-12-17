@@ -3,107 +3,64 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Métro ligne 12 - Plan et trafic</title>
+    <title>Métro ligne 12 - Quai A</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
-<body class="page-plan">
+<body>
 
     <!-- En-tête -->
     <header>
+
         <div class="logo-metro">M</div>
         <div class="logo-ligne">12</div>
 
         <div class="titre-station">
+
             <h1 id="nomStation">Métro ligne 12</h1>
+
             <div id="directionStation">
-                Plan de ligne et état du trafic
+                Direction Mairie d'Aubervilliers
             </div>
+
         </div>
 
         <div id="horloge"></div>
+
     </header>
 
 
-    <main id="ecranPlan">
+    <!-- Écran Quai A -->
+    <section id="ecranA" class="ecran-quai">
 
-        <!-- Bandeau état du trafic -->
-        <div id="bandeauTrafic" class="bandeau-trafic">
-
-            <div class="icone-trafic" id="iconeTrafic">…</div>
-
-            <div>
-                <h2 id="etatTrafic">Chargement...</h2>
-                <p id="resumeTrafic">
-                    Récupération des informations trafic
-                </p>
-            </div>
-
-            <span class="temps-reel">Temps réel</span>
-
-        </div>
-
-
-        <!-- Plan horizontal -->
-        <section class="carte-plan">
-
-            <h2>Votre position sur la ligne</h2>
-
-            <div class="directions-plan">
-                <span>← Mairie d'Issy</span>
-                <span>Mairie d'Aubervilliers →</span>
-            </div>
-
-            <div id="plan"></div>
-
-        </section>
-
-
-        <!-- Blocs inférieurs -->
-        <div class="informations-plan">
+        <div class="contenu-quai">
 
             <!-- Prochains métros -->
-            <section class="carte-information">
+            <div class="bloc-horaires">
 
                 <h2>Prochains métros</h2>
 
-                <div class="passages-plan">
-
-                    <h3>Vers Mairie d'Aubervilliers</h3>
-
-                    <div id="quaiA" class="horaires-plan">
-                        Chargement...
-                    </div>
-
-                </div>
-
-                <div class="passages-plan">
-
-                    <h3>Vers Mairie d'Issy</h3>
-
-                    <div id="quaiB" class="horaires-plan">
-                        Chargement...
-                    </div>
-
-                </div>
-
-            </section>
-
-
-            <!-- Informations trafic -->
-            <section class="carte-information">
-
-                <h2>Informations trafic</h2>
-
-                <div id="trafic">
+                <div id="quaiA" class="horaires">
                     Chargement...
                 </div>
 
-            </section>
+            </div>
+
+
+            <!-- Informations trafic -->
+            <div class="bloc-trafic">
+
+                <h2>Informations trafic</h2>
+
+                <div id="traficA">
+                    Chargement...
+                </div>
+
+            </div>
 
         </div>
 
-    </main>
+    </section>
 
 
     <!-- Mention obligatoire -->
