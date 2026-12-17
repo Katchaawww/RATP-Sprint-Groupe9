@@ -2,7 +2,7 @@ async function recupererTrafic() {
     const trafic = document.getElementById("trafic");
 
     try {
-        const response = await fetch("http://localhost:3000");
+        const response = await fetch("/api/trafic");
 
         if (!response.ok) {
             throw new Error("Erreur API");
