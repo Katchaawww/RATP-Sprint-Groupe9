@@ -1262,3 +1262,26 @@ footer {
     font-weight: bold;
     color: #64748b;
 }
+
+/* Horaires sur l'écran Plan et trafic */
+
+.page-plan .horaires-plan {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin: 10px 0;
+}
+
+.page-plan .horaires-plan > div:first-child {
+    font-size: clamp(24px, 3vw, 48px);
+    font-weight: bold;
+    color: #00643c;
+}
+
+.page-plan .horaires-plan > div:nth-child(2) {
+    font-size: clamp(20px, 2vw, 32px);
+    font-weight: bold;
+    color: #64748b;
+    border-left: 2px solid #e2e8f0;
+    padding-left: 30px;
+}
