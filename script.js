@@ -319,3 +319,17 @@ function afficherEcran(ecran) {
 
     document.getElementById(ecran).hidden = false;
 }
+// Horloge
+function afficherHeure() {
+    const maintenant = new Date();
+
+    document.getElementById("horloge").textContent =
+        maintenant.toLocaleTimeString("fr-FR", {
+            hour: "2-digit",
+            minute: "2-digit",
+            timeZone: "Europe/Paris"
+        });
+}
+
+afficherHeure();
+setInterval(afficherHeure, 1000);
