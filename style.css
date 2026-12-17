@@ -1286,16 +1286,12 @@ footer {
     padding-left: 30px;
 }
 
-/* Éviter le chevauchement des correspondances */
+/* Correspondances de la station sélectionnée */
 
-.page-plan .arret-plan.station-active:nth-child(odd)
-.correspondances-plan {
-    top: 110px;
-    bottom: auto;
-}
-
-.page-plan .arret-plan.station-active:nth-child(even)
-.correspondances-plan {
-    top: auto;
-    bottom: 110px;
+.page-plan .arret-plan.station-active .correspondances-plan {
+    position: absolute;
+    top: 115px !important;
+    bottom: auto !important;
+    left: 50%;
+    transform: translateX(-50%);
 }
