@@ -356,3 +356,108 @@ nav button:hover {
     background-color: #00643c;
     left: calc(50% - 4px);
 }
+
+/* Affichage plein écran */
+
+html {
+    min-height: 100%;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    flex-shrink: 0;
+}
+
+footer {
+    margin-top: auto;
+    flex-shrink: 0;
+}
+
+.ecran-quai,
+#ecranPlan,
+#ecranStation {
+    flex: 1;
+}
+
+
+/* Page d'accueil */
+
+.accueil {
+    flex: 1;
+    width: 85%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 0;
+    text-align: center;
+}
+
+.accueil h2 {
+    font-size: 30px;
+    color: #242450;
+    margin: 30px 0;
+}
+
+
+/* Sélecteur de station */
+
+.accueil select {
+    width: 100%;
+    max-width: 600px;
+    padding: 18px;
+    font-size: 24px;
+    border: 2px solid #00643c;
+    border-radius: 10px;
+    background-color: white;
+    cursor: pointer;
+}
+
+
+/* Menu des quatre écrans */
+
+.menu-ecrans {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.menu-ecrans button {
+    background-color: #00643c;
+    color: white;
+    border: none;
+    border-radius: 15px;
+    padding: 35px 20px;
+    font-size: 30px;
+    font-weight: bold;
+    cursor: pointer;
+    min-height: 150px;
+}
+
+.menu-ecrans button span {
+    display: block;
+    font-size: 18px;
+    font-weight: normal;
+    margin-top: 12px;
+}
+
+.menu-ecrans button:hover {
+    background-color: #004b2d;
+}
+
+
+/* Adaptation aux petits écrans */
+
+@media (max-width: 700px) {
+    .menu-ecrans {
+        grid-template-columns: 1fr;
+    }
+
+    .accueil h2 {
+        font-size: 24px;
+    }
+}

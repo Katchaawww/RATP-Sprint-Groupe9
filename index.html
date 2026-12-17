@@ -3,94 +3,58 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Métro ligne 12</title>
+    <title>Métro ligne 12 - Accueil</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <header>
-    <div class="logo-metro">M</div>
-    <div class="logo-ligne">12</div>
+        <div class="logo-metro">M</div>
+        <div class="logo-ligne">12</div>
 
-    <div class="titre-station">
-        <h1 id="nomStation">Métro ligne 12</h1>
-        <div id="directionStation">
-            Direction Mairie d'Aubervilliers
-        </div>
-    </div>
-
-    <div id="horloge"></div>
-</header>
-
-    <label for="station">Choisir une station :</label>
-    <select id="station">
-        <option value="">Sélectionner une station</option>
-    </select>
-
-    <!-- Navigation -->
-    <nav>
-        <button onclick="afficherEcran('ecranA')">Quai A</button>
-        <button onclick="afficherEcran('ecranB')">Quai B</button>
-        <button onclick="afficherEcran('ecranPlan')">Plan et trafic</button>
-        <button onclick="afficherEcran('ecranStation')">Station</button>
-    </nav>
-
- <!-- Écran 1 : Quai A -->
-<section id="ecranA" class="ecran-quai">
-
-
-    <div class="contenu-quai">
-        <div class="bloc-horaires">
-            <h2>Prochains métros</h2>
-            <div id="quaiA" class="horaires"></div>
+        <div class="titre-station">
+            <h1>Métro ligne 12</h1>
+            <div>Sélection des écrans</div>
         </div>
 
-        <div class="bloc-trafic">
-            <h2>Informations trafic</h2>
-            <div id="traficA">Chargement...</div>
+        <div id="horloge"></div>
+    </header>
+
+    <main class="accueil">
+
+        <h2>Sélectionner une station</h2>
+
+        <select id="station">
+            <option value="">Chargement des stations...</option>
+        </select>
+
+        <h2>Choisir un écran</h2>
+
+        <div class="menu-ecrans">
+
+            <button onclick="ouvrirEcran('quai-a.html')">
+                Quai A
+                <span>Direction Mairie d'Aubervilliers</span>
+            </button>
+
+            <button onclick="ouvrirEcran('quai-b.html')">
+                Quai B
+                <span>Direction Mairie d'Issy</span>
+            </button>
+
+            <button onclick="ouvrirEcran('plan.html')">
+                Plan et trafic
+                <span>Plan de la ligne 12</span>
+            </button>
+
+            <button onclick="ouvrirEcran('station.html')">
+                Informations station
+                <span>Correspondances, sorties et équipements</span>
+            </button>
+
         </div>
-    </div>
 
-</section>
-
-<!-- Écran 2 : Quai B -->
-<section id="ecranB" class="ecran-quai" hidden>
-
-
-    <div class="contenu-quai">
-        <div class="bloc-horaires">
-            <h2>Prochains métros</h2>
-            <div id="quaiB" class="horaires"></div>
-        </div>
-
-        <div class="bloc-trafic">
-            <h2>Informations trafic</h2>
-            <div id="traficB">Chargement...</div>
-        </div>
-    </div>
-
-</section>
-
-    <!-- Écran 3 : Plan et trafic -->
-    <section id="ecranPlan" hidden>
-        <h2>Plan de la ligne 12</h2>
-        <div id="plan"></div>
-
-        <h2>Informations trafic</h2>
-        <div id="trafic">Chargement...</div>
-    </section>
-
-    <!-- Écran 4 : Informations station -->
-    <section id="ecranStation" hidden>
-        <h2>Correspondances</h2>
-        <div id="correspondances"></div>
-
-        <h2>Sorties</h2>
-        <div id="sorties"></div>
-
-        <h2>Équipements</h2>
-        <div id="equipements"></div>
-    </section>
+    </main>
 
     <footer>
         Projet étudiant HETIC, non affilié à la RATP
