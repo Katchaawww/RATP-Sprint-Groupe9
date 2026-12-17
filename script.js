@@ -1,17 +1,66 @@
 // Informations trafic
+// Informations trafic
 async function recupererTrafic() {
     const trafic = document.getElementById("trafic");
 
     try {
         const response = await fetch("/api/trafic");
+
+        if (!response.ok) {
+            throw new Error("Erreur API");
+        }
+
         const data = await response.json();
 
         trafic.textContent = "";
 
+        const identifiants = new Set();
+
         data.disruptions.forEach(perturbation => {
+
+            // Éviter les doublons
+            if (identifiants.has(perturbation.id)) {
+                return;
+            }
+
+            identifiants.add(perturbation.id);
+
+            const bloc = document.createElement("div");
+
+            // Type de perturbation
+            const titre = document.createElement("h3");
+            titre.textContent = perturbation.cause;
+
+            // Statut
+            const statut = document.createElement("p");
+            statut.textContent = perturbation.status === "active"
+                ? "En cours"
+                : "À venir";
+
+            // Message sans balises HTML
             const message = document.createElement("p");
-            message.textContent = perturbation.messages[0]?.text || "Aucun détail";
-            trafic.appendChild(message);
+            message.textContent = (perturbation.messages[0]?.text
+                || "Aucun détail").replace(/<[^>]*>/g, " ");
+
+            bloc.append(titre, statut, message);
+
+            // Dates de la perturbation
+            perturbation.application_periods?.forEach(periode => {
+                const dates = document.createElement("p");
+
+                const debut = periode.begin;
+                const fin = periode.end;
+
+                dates.textContent =
+                    "Du " + debut.slice(6, 8) + "/" +
+                    debut.slice(4, 6) + "/" + debut.slice(0, 4) +
+                    " au " + fin.slice(6, 8) + "/" +
+                    fin.slice(4, 6) + "/" + fin.slice(0, 4);
+
+                bloc.appendChild(dates);
+            });
+
+            trafic.appendChild(bloc);
         });
 
         if (data.disruptions.length === 0) {
@@ -20,9 +69,9 @@ async function recupererTrafic() {
 
     } catch (error) {
         trafic.textContent = "Trafic indisponible";
+        console.error(error);
     }
 }
-
 
 // Liste des stations
 async function recupererStations() {
