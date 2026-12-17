@@ -106,6 +106,7 @@ document.getElementById("station").addEventListener("change", function () {
     recupererCorrespondances(this.value);
     recupererSorties(this.value);
     recupererEquipements(this.value);
+    recupererPlan(this.value);
 });
 
 
@@ -213,5 +214,47 @@ async function recupererEquipements(station) {
 
     } catch (error) {
         equipements.textContent = "Équipements indisponibles";
+    }
+}
+async function recupererPlan(station) {
+    const plan = document.getElementById("plan");
+
+    const ordre = [
+        72524, 72491, 74041, 72064, 71510,
+        71511, 71521, 71492, 71432, 71409,
+        71366, 71350, 71355, 71370, 71324,
+        71298, 73642, 71270, 71227, 71203,
+        73640, 71138, 71139, 73641, 71125,
+        71113, 71091, 71075, 71045, 70990,
+        70671
+    ];
+
+    try {
+        const response = await fetch("/api/stations");
+        const data = await response.json();
+
+        plan.textContent = "";
+
+        ordre.forEach(id => {
+            const arret = data.stop_areas.find(
+                a => a.id === "stop_area:IDFM:" + id
+            );
+
+            if (arret) {
+                const texte = document.createElement("p");
+                texte.textContent = arret.name;
+
+                if (id == station) {
+                    texte.style.fontWeight = "bold";
+                    texte.style.color = "#00643C";
+                    texte.textContent += " — Vous êtes ici";
+                }
+
+                plan.appendChild(texte);
+            }
+        });
+
+    } catch (error) {
+        plan.textContent = "Plan indisponible";
     }
 }
