@@ -1142,3 +1142,91 @@ footer {
         font-size: 22px;
     }
 }
+
+/* Ajustement de la hauteur de l'écran station */
+
+.page-station {
+    height: 100vh;
+    overflow: hidden;
+}
+
+.page-station #ecranStation {
+    min-height: 0;
+    overflow: hidden;
+}
+
+.page-station .grille-station {
+    min-height: 0;
+    grid-template-rows: minmax(0, 1fr);
+}
+
+.page-station .grille-station .carte-station {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.page-station .carte-station h2 {
+    flex-shrink: 0;
+}
+
+.page-station #sorties,
+.page-station #equipements {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: none;
+}
+
+.page-station #sorties::-webkit-scrollbar,
+.page-station #equipements::-webkit-scrollbar {
+    display: none;
+}
+
+.page-station {
+    height: 100vh;
+    min-height: 0;
+    margin: 0;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.page-station header,
+.page-station footer {
+    flex-shrink: 0;
+}
+
+.page-station #ecranStation {
+    flex: 1 1 0;
+    min-height: 0;
+    box-sizing: border-box;
+}
+
+.page-station #ecranStation > .carte-station {
+    flex-shrink: 0;
+}
+
+.page-station .grille-station {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.page-station .grille-station .carte-station {
+    min-height: 0;
+    box-sizing: border-box;
+}
+
+.page-station #sorties,
+.page-station #equipements {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+.page-station footer {
+    margin-top: 0;
+}
