@@ -1285,3 +1285,17 @@ footer {
     border-left: 2px solid #e2e8f0;
     padding-left: 30px;
 }
+
+/* Éviter le chevauchement des correspondances */
+
+.page-plan .arret-plan.station-active:nth-child(odd)
+.correspondances-plan {
+    top: 110px;
+    bottom: auto;
+}
+
+.page-plan .arret-plan.station-active:nth-child(even)
+.correspondances-plan {
+    top: auto;
+    bottom: 110px;
+}
