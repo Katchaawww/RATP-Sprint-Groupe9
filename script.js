@@ -227,13 +227,24 @@ async function recupererStations() {
 
 
 // Horaires des métros
-// Récupération des prochains métros
+
+ // Récupération des prochains métros
 async function recupererHoraires(station) {
 
     const quaiA = document.getElementById("quaiA");
     const quaiB = document.getElementById("quaiB");
 
     if ((!quaiA && !quaiB) || !station) return;
+
+    const terminusA = String(station) === "72524";
+    const terminusB = String(station) === "70671";
+
+    function afficherMessage(quai, message) {
+        if (!quai) return;
+
+        quai.textContent = message;
+        quai.classList.add("message-horaires");
+    }
 
     try {
 
@@ -247,13 +258,25 @@ async function recupererHoraires(station) {
 
         const data = await response.json();
 
-        const passages =
+        const livraison =
             data.Siri.ServiceDelivery
-                .StopMonitoringDelivery[0]
-                .MonitoredStopVisit || [];
+                .StopMonitoringDelivery[0];
 
-        if (quaiA) quaiA.textContent = "";
-        if (quaiB) quaiB.textContent = "";
+        if (String(livraison.Status) === "false") {
+            throw new Error("Horaires indisponibles");
+        }
+
+        const passages = livraison.MonitoredStopVisit || [];
+
+        if (quaiA) {
+            quaiA.textContent = "";
+            quaiA.classList.remove("message-horaires");
+        }
+
+        if (quaiB) {
+            quaiB.textContent = "";
+            quaiB.classList.remove("message-horaires");
+        }
 
         let compteurA = 0;
         let compteurB = 0;
@@ -283,11 +306,18 @@ async function recupererHoraires(station) {
 
             const appel = metro.MonitoredCall;
 
+            if (appel.DepartureStatus === "cancelled") return;
+
             const heure = new Date(
                 appel.ExpectedDepartureTime
             );
 
             if (isNaN(heure.getTime())) return;
+
+            if (
+                heure.getTime() < Date.now() &&
+                appel.VehicleAtStop !== true
+            ) return;
 
             const minutes = Math.max(
                 0,
@@ -302,12 +332,12 @@ async function recupererHoraires(station) {
             if (
                 destination === "Mairie d'Aubervilliers" &&
                 quaiA &&
+                !terminusA &&
                 compteurA < 2
             ) {
 
                 const horaire = document.createElement("div");
                 horaire.textContent = affichage;
-
                 quaiA.appendChild(horaire);
 
                 compteurA++;
@@ -316,12 +346,12 @@ async function recupererHoraires(station) {
             if (
                 destination === "Mairie d'Issy" &&
                 quaiB &&
+                !terminusB &&
                 compteurB < 2
             ) {
 
                 const horaire = document.createElement("div");
                 horaire.textContent = affichage;
-
                 quaiB.appendChild(horaire);
 
                 compteurB++;
@@ -329,46 +359,107 @@ async function recupererHoraires(station) {
 
         });
 
-        if (quaiA && compteurA === 0) {
-            quaiA.textContent = "Aucun passage annoncé";
-        }
-
-        if (quaiB && compteurB === 0) {
-            quaiB.textContent = "Aucun passage annoncé";
-        }
         // Gestion des terminus
 
-const nomStation = document
-    .getElementById("nomStation")
-    ?.textContent.trim();
+        if (terminusA) {
+            afficherMessage(quaiA, "Terminus");
+        }
 
-if (quaiA && nomStation === "Mairie d'Aubervilliers") {
+        if (terminusB) {
+            afficherMessage(quaiB, "Terminus");
+        }
 
-    quaiA.textContent = "Terminus";
-    quaiA.classList.add("message-horaires");
+        // Aucun passage en temps réel
 
-}
+        const manqueA = quaiA && !terminusA && compteurA === 0;
+        const manqueB = quaiB && !terminusB && compteurB === 0;
 
-if (quaiB && nomStation === "Mairie d'Issy") {
+        if (manqueA || manqueB) {
 
-    quaiB.textContent = "Terminus";
-    quaiB.classList.add("message-horaires");
+            const horaires = await recupererFinService(station);
 
-}
+            if (manqueA) {
+                afficherMessage(quaiA, horaires);
+            }
+
+            if (manqueB) {
+                afficherMessage(quaiB, horaires);
+            }
+        }
 
     } catch (error) {
 
-        if (quaiA) {
-            quaiA.textContent = "Horaires indisponibles";
-        }
+        afficherMessage(
+            quaiA,
+            terminusA ? "Terminus" : "Horaires indisponibles"
+        );
 
-        if (quaiB) {
-            quaiB.textContent = "Horaires indisponibles";
-        }
+        afficherMessage(
+            quaiB,
+            terminusB ? "Terminus" : "Horaires indisponibles"
+        );
 
         console.error(error);
     }
 }
+
+
+// Vérification des horaires de fermeture de la ligne
+
+async function recupererFinService(station) {
+
+    try {
+
+        const response = await fetch(
+            "/api/horaires-theoriques?station=" + station
+        );
+
+        if (!response.ok) {
+            throw new Error("Erreur horaires théoriques");
+        }
+
+        const data = await response.json();
+
+        const ligne = data.stop_schedules?.find(
+            horaire => horaire.route?.line?.id === "line:IDFM:C01382"
+        )?.route?.line;
+
+        const ouverture = ligne?.opening_time;
+        const fermeture = ligne?.closing_time;
+
+        if (!ouverture || !fermeture) {
+            return "Aucun passage annoncé";
+        }
+
+        const heureActuelle = new Date().toLocaleTimeString(
+            "fr-FR",
+            {
+                timeZone: "Europe/Paris",
+                hour12: false
+            }
+        ).replace(/:/g, "");
+
+        const serviceFerme = fermeture < ouverture
+            ? heureActuelle >= fermeture &&
+              heureActuelle < ouverture
+            : heureActuelle >= fermeture ||
+              heureActuelle < ouverture;
+
+        if (serviceFerme) {
+            return "Fin de service prévue";
+        }
+
+        return "Aucun passage annoncé";
+
+    } catch (error) {
+
+        console.error(error);
+
+        return "Aucun passage annoncé";
+    }
+}
+
+        
 // Correspondances de la station
 async function recupererCorrespondances(station) {
 
