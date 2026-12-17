@@ -123,7 +123,7 @@ async function recupererCorrespondances(station) {
     const correspondances = document.getElementById("correspondances");
 
     try {
-        const response = await fetch("/api/correspondances?station=" + encodeURIComponent(station));
+        const response = await fetch("/api/correspondances?station=stop_area:IDFM:" + station);
         const data = await response.json();
 
         correspondances.textContent = "";
