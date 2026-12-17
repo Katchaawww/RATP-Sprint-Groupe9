@@ -1230,3 +1230,16 @@ footer {
 .page-station footer {
     margin-top: 0;
 }
+
+/* Espacement des horaires sur les quais */
+
+.ecran-quai .horaires {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+}
+
+.ecran-quai .horaires > div {
+    white-space: nowrap;
+}
