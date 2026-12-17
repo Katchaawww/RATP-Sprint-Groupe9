@@ -11,6 +11,16 @@ async function recupererTrafic() {
         }
 
         const data = await response.json();
+        const perturbations = data.disruptions.filter(
+    perturbation => perturbation.status === "active"
+);
+
+const resume = perturbations.length > 0
+    ? "Des perturbations sont en cours sur la ligne ou ses stations."
+    : "Aucune perturbation en cours signalée.";
+
+document.getElementById("traficA").textContent = resume;
+document.getElementById("traficB").textContent = resume;
 
         trafic.textContent = "";
 
@@ -68,9 +78,10 @@ async function recupererTrafic() {
         }
 
     } catch (error) {
-        trafic.textContent = "Trafic indisponible";
-        console.error(error);
-    }
+    trafic.textContent = "Trafic indisponible";
+    document.getElementById("traficA").textContent = "Trafic indisponible";
+    document.getElementById("traficB").textContent = "Trafic indisponible";
+}
 }
 
 // Liste des stations
