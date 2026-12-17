@@ -258,3 +258,11 @@ async function recupererPlan(station) {
         plan.textContent = "Plan indisponible";
     }
 }
+function afficherEcran(ecran) {
+    document.getElementById("ecranA").hidden = true;
+    document.getElementById("ecranB").hidden = true;
+    document.getElementById("ecranPlan").hidden = true;
+    document.getElementById("ecranStation").hidden = true;
+
+    document.getElementById(ecran).hidden = false;
+}

@@ -2,43 +2,61 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Métro ligne 12</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <h1>Métro ligne 12</h1>
+
     <label for="station">Choisir une station :</label>
+    <select id="station">
+        <option value="">Sélectionner une station</option>
+    </select>
 
-<select id="station">
-    <option value="">Sélectionner une station</option>
-</select>
+    <!-- Navigation -->
+    <nav>
+        <button onclick="afficherEcran('ecranA')">Quai A</button>
+        <button onclick="afficherEcran('ecranB')">Quai B</button>
+        <button onclick="afficherEcran('ecranPlan')">Plan et trafic</button>
+        <button onclick="afficherEcran('ecranStation')">Station</button>
+    </nav>
 
-<h2>Prochains passages</h2>
+    <!-- Écran 1 : Quai A -->
+    <section id="ecranA">
+        <h2>Prochains passages</h2>
+        <h3>Direction Mairie d'Aubervilliers</h3>
+        <div id="quaiA"></div>
+    </section>
 
-<h3>Direction Mairie d'Aubervilliers</h3>
-<div id="quaiA"></div>
+    <!-- Écran 2 : Quai B -->
+    <section id="ecranB" hidden>
+        <h2>Prochains passages</h2>
+        <h3>Direction Mairie d'Issy</h3>
+        <div id="quaiB"></div>
+    </section>
 
-<h3>Direction Mairie d'Issy</h3>
-<div id="quaiB"></div>
+    <!-- Écran 3 : Plan et trafic -->
+    <section id="ecranPlan" hidden>
+        <h2>Plan de la ligne 12</h2>
+        <div id="plan"></div>
 
+        <h2>Informations trafic</h2>
+        <div id="trafic">Chargement...</div>
+    </section>
 
-<h2>Correspondances</h2>
-<div id="correspondances"></div>
+    <!-- Écran 4 : Informations station -->
+    <section id="ecranStation" hidden>
+        <h2>Correspondances</h2>
+        <div id="correspondances"></div>
 
-<h2>Sorties</h2>
-<div id="sorties"></div>
+        <h2>Sorties</h2>
+        <div id="sorties"></div>
 
-<h2>Équipements</h2>
-<div id="equipements"></div>
-
-<h2>Plan de la ligne 12</h2>
-<div id="plan"></div>
-
-
-    <h2>Informations trafic</h2>
-
-    <div id="trafic">Chargement...</div>
+        <h2>Équipements</h2>
+        <div id="equipements"></div>
+    </section>
 
     <footer>
         Projet étudiant HETIC, non affilié à la RATP
