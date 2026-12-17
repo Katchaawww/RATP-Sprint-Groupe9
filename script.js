@@ -340,6 +340,15 @@ async function recupererPlan(station) {
     }
 }
 function afficherEcran(ecran) {
+    const direction = document.getElementById("directionStation");
+
+if (ecran === "ecranA") {
+    direction.textContent = "Direction Mairie d'Aubervilliers";
+} else if (ecran === "ecranB") {
+    direction.textContent = "Direction Mairie d'Issy";
+} else {
+    direction.textContent = "";
+}
     document.getElementById("ecranA").hidden = true;
     document.getElementById("ecranB").hidden = true;
     document.getElementById("ecranPlan").hidden = true;
