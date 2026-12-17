@@ -143,6 +143,7 @@ async function recupererCorrespondances(station) {
         }
 
     } catch (error) {
-        correspondances.textContent = "Correspondances indisponibles";
-    }
+    correspondances.textContent = "Correspondances indisponibles";
+    console.error(error);
+}
 }
