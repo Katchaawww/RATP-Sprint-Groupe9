@@ -722,8 +722,52 @@ function defilerTrafic() {
 
     }, 40);
 }
+
+// Défilement automatique des listes de la station
+function defilerListeStation(id) {
+
+    const liste = document.getElementById(id);
+
+    if (!liste) return;
+
+    let pause = 100;
+
+    setInterval(() => {
+
+        const hauteurMax =
+            liste.scrollHeight - liste.clientHeight;
+
+        if (hauteurMax <= 0) return;
+
+        if (pause > 0) {
+            pause--;
+            return;
+        }
+
+        if (liste.scrollTop >= hauteurMax - 1) {
+
+            liste.scrollTop = 0;
+            pause = 100;
+
+        } else {
+
+            liste.scrollTop += 1;
+
+            if (liste.scrollTop >= hauteurMax - 1) {
+                pause = 100;
+            }
+        }
+
+    }, 40);
+}
 // Initialisation selon la page ouverte
 async function initialiserPage() {
+        if (document.body.classList.contains("page-station")) {
+
+        defilerListeStation("sorties");
+        defilerListeStation("equipements");
+
+    }
 
     // Lancer l'horloge
     afficherHeure();
