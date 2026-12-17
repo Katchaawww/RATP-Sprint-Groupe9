@@ -8,8 +8,12 @@
 </head>
 <body>
 
+    <header>
+    <div class="logo-metro">M</div>
+    <div class="logo-ligne">12</div>
     <h1 id="nomStation">Métro ligne 12</h1>
     <div id="horloge"></div>
+</header>
 
     <label for="station">Choisir une station :</label>
     <select id="station">
@@ -25,23 +29,41 @@
     </nav>
 
  <!-- Écran 1 : Quai A -->
-<section id="ecranA">
-    <h2>Prochains passages</h2>
-    <h3>Direction Mairie d'Aubervilliers</h3>
-    <div id="quaiA"></div>
+<section id="ecranA" class="ecran-quai">
 
-    <h2>Informations trafic</h2>
-    <div id="traficA">Chargement...</div>
+    <h3 class="direction">Direction Mairie d'Aubervilliers</h3>
+
+    <div class="contenu-quai">
+        <div class="bloc-horaires">
+            <h2>Prochains métros</h2>
+            <div id="quaiA" class="horaires"></div>
+        </div>
+
+        <div class="bloc-trafic">
+            <h2>Informations trafic</h2>
+            <div id="traficA">Chargement...</div>
+        </div>
+    </div>
+
 </section>
 
 <!-- Écran 2 : Quai B -->
-<section id="ecranB" hidden>
-    <h2>Prochains passages</h2>
-    <h3>Direction Mairie d'Issy</h3>
-    <div id="quaiB"></div>
+<section id="ecranB" class="ecran-quai" hidden>
 
-    <h2>Informations trafic</h2>
-    <div id="traficB">Chargement...</div>
+    <h3 class="direction">Direction Mairie d'Issy</h3>
+
+    <div class="contenu-quai">
+        <div class="bloc-horaires">
+            <h2>Prochains métros</h2>
+            <div id="quaiB" class="horaires"></div>
+        </div>
+
+        <div class="bloc-trafic">
+            <h2>Informations trafic</h2>
+            <div id="traficB">Chargement...</div>
+        </div>
+    </div>
+
 </section>
 
     <!-- Écran 3 : Plan et trafic -->

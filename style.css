@@ -1,1 +1,197 @@
+/* Général */
+* {
+    box-sizing: border-box;
+}
 
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #e4dada;
+    color: #242450;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* En-tête */
+header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background-color: #ffffff;
+    padding: 20px 4%;
+    border-bottom: 4px solid #00643c;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 42px;
+}
+
+/* Logo métro */
+.logo-metro {
+    width: 60px;
+    height: 60px;
+    border: 4px solid #242450;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    font-weight: bold;
+}
+
+/* Logo ligne 12 */
+.logo-ligne {
+    width: 60px;
+    height: 60px;
+    background-color: #00643c;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    font-weight: bold;
+}
+
+/* Horloge */
+#horloge {
+    margin-left: auto;
+    background-color: #150000;
+    color: #ffcf00;
+    padding: 15px 25px;
+    border-radius: 15px;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+/* Sélection et navigation */
+label {
+    margin: 10px 20px;
+}
+
+select {
+    margin: 0 20px;
+    padding: 8px;
+    max-width: 300px;
+}
+
+nav {
+    padding: 10px 20px;
+}
+
+nav button {
+    padding: 8px 15px;
+    cursor: pointer;
+}
+
+/* Écrans des quais */
+.ecran-quai {
+    padding: 20px 4%;
+    flex: 1;
+}
+
+.direction {
+    font-size: 26px;
+    margin-top: 0;
+}
+
+/* Disposition des deux blocs */
+.contenu-quai {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 5%;
+    margin-top: 70px;
+    margin-bottom: 70px;
+}
+
+/* Bloc des prochains métros */
+.bloc-horaires {
+    background-color: #150000;
+    color: white;
+    padding: 25px;
+    border-radius: 15px;
+}
+
+.bloc-horaires h2 {
+    font-size: 24px;
+    margin-top: 0;
+    padding-bottom: 20px;
+    border-bottom: 1px solid white;
+}
+
+/* Horaires en jaune */
+.horaires {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 160px;
+    color: #ffcf00;
+    font-size: clamp(24px, 5vw, 70px);
+    font-weight: bold;
+}
+
+.horaires p {
+    flex: 1;
+    text-align: center;
+    margin: 0;
+    padding: 20px 10px;
+}
+
+.horaires p + p {
+    border-left: 1px solid white;
+}
+
+/* Bloc informations trafic */
+.bloc-trafic {
+    background-color: #fff0f0;
+    padding: 25px;
+    border-radius: 15px;
+}
+
+.bloc-trafic h2 {
+    font-size: 24px;
+    margin-top: 0;
+}
+
+#traficA,
+#traficB {
+    font-size: 24px;
+    color: #150000;
+}
+
+/* Autres écrans */
+#ecranPlan,
+#ecranStation {
+    padding: 20px;
+}
+
+/* Pied de page */
+footer {
+    margin-top: auto;
+    background-color: #00643c;
+    color: white;
+    padding: 15px 4%;
+    font-size: 18px;
+}
+
+/* Écrans plus petits */
+@media (max-width: 700px) {
+    .contenu-quai {
+        grid-template-columns: 1fr;
+    }
+
+    header h1 {
+        font-size: 24px;
+    }
+
+    header {
+        gap: 10px;
+    }
+
+    #horloge {
+        font-size: 20px;
+        padding: 10px;
+    }
+}
