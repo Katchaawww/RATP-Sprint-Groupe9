@@ -1110,7 +1110,7 @@ async function initialiserPage() {
     }
 
 
-       // Écran Informations station
+    // Écran Informations station
     if (document.getElementById("correspondances")) {
 
         recupererCorrespondances(station);
@@ -1122,14 +1122,14 @@ async function initialiserPage() {
     }
 
     if (document.getElementById("equipements")) {
+    recupererEquipements(station);
 
+    setInterval(() => {
         recupererEquipements(station);
-
-        setInterval(() => {
-            recupererEquipements(station);
-        }, 60000);
-    }
+    }, 60000);
 }
+}
+
 
 // Lancement du programme
 initialiserPage();
