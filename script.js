@@ -336,6 +336,25 @@ async function recupererHoraires(station) {
         if (quaiB && compteurB === 0) {
             quaiB.textContent = "Aucun passage annoncé";
         }
+        // Gestion des terminus
+
+const nomStation = document
+    .getElementById("nomStation")
+    ?.textContent.trim();
+
+if (quaiA && nomStation === "Mairie d'Aubervilliers") {
+
+    quaiA.textContent = "Terminus";
+    quaiA.classList.add("message-horaires");
+
+}
+
+if (quaiB && nomStation === "Mairie d'Issy") {
+
+    quaiB.textContent = "Terminus";
+    quaiB.classList.add("message-horaires");
+
+}
 
     } catch (error) {
 
