@@ -195,3 +195,50 @@ footer {
         padding: 10px;
     }
 }
+/* Amélioration de la lisibilité à 5 mètres */
+.contenu-quai {
+    grid-template-columns: 2.2fr 1fr;
+    gap: 3%;
+    margin-top: 40px;
+    margin-bottom: 40px;
+}
+
+.bloc-horaires,
+.bloc-trafic {
+    min-height: 380px;
+    padding: 30px;
+}
+
+.bloc-horaires {
+    display: flex;
+    flex-direction: column;
+}
+
+.bloc-horaires h2 {
+    font-size: 32px;
+}
+
+.horaires {
+    flex: 1;
+    font-size: clamp(30px, 8vw, 150px);
+}
+
+.bloc-trafic h2 {
+    font-size: 32px;
+}
+
+#traficA,
+#traficB {
+    font-size: 30px;
+    line-height: 1.4;
+}
+
+.direction {
+    font-size: 32px;
+}
+
+@media (max-width: 700px) {
+    .contenu-quai {
+        grid-template-columns: 1fr;
+    }
+}
