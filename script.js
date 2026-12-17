@@ -151,6 +151,10 @@ async function recupererHoraires(station) {
 
 // Changement de station
 document.getElementById("station").addEventListener("change", function () {
+
+    document.getElementById("nomStation").textContent =
+        this.options[this.selectedIndex].text;
+
     recupererHoraires(this.value);
     recupererCorrespondances(this.value);
     recupererSorties(this.value);
