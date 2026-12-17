@@ -103,6 +103,7 @@ async function recupererHoraires(station) {
 // Changement de station
 document.getElementById("station").addEventListener("change", function () {
     recupererHoraires(this.value);
+    recupererCorrespondances(this.value);
 });
 
 
@@ -117,3 +118,31 @@ setInterval(() => {
         recupererHoraires(station);
     }
 }, 60000);
+
+async function recupererCorrespondances(station) {
+    const correspondances = document.getElementById("correspondances");
+
+    try {
+        const response = await fetch("/api/correspondances?station=" + encodeURIComponent(station));
+        const data = await response.json();
+
+        correspondances.textContent = "";
+
+        data.lines.forEach(ligne => {
+            if (ligne.id !== "line:IDFM:C01382") {
+                const texte = document.createElement("p");
+
+                texte.textContent = ligne.commercial_mode.name + " " + ligne.code;
+
+                correspondances.appendChild(texte);
+            }
+        });
+
+        if (correspondances.textContent === "") {
+            correspondances.textContent = "Aucune correspondance";
+        }
+
+    } catch (error) {
+        correspondances.textContent = "Correspondances indisponibles";
+    }
+}
