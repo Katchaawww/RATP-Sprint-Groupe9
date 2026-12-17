@@ -69,6 +69,7 @@ async function recupererTrafic() {
         const perturbations = data.disruptions.filter(
             perturbation => perturbation.status === "active"
         );
+        actualiserBandeauTrafic(perturbations);
 
         const resume = perturbations.length > 0
             ? "Des perturbations sont en cours sur la ligne ou ses stations."
@@ -140,6 +141,7 @@ async function recupererTrafic() {
         }
 
     } catch (error) {
+        actualiserBandeauTrafic(null);
 
         if (trafic) trafic.textContent = "Trafic indisponible";
         if (traficA) traficA.textContent = "Trafic indisponible";
