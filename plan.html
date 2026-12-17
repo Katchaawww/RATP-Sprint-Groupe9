@@ -6,7 +6,8 @@
     <title>Métro ligne 12 - Plan et trafic</title>
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
+
+<body class="page-plan">
 
     <header>
         <div class="logo-metro">M</div>
@@ -15,24 +16,81 @@
         <div class="titre-station">
             <h1 id="nomStation">Métro ligne 12</h1>
             <div id="directionStation">
-                Plan et informations trafic
+                Plan de ligne et état du trafic
             </div>
         </div>
 
         <div id="horloge"></div>
     </header>
 
-    <section id="ecranPlan">
+    <main id="ecranPlan">
 
-        <h2>Plan de la ligne 12</h2>
+        <!-- Bandeau trafic -->
+        <div id="bandeauTrafic" class="bandeau-trafic">
 
-        <div id="plan"></div>
+            <div class="icone-trafic" id="iconeTrafic">…</div>
 
-        <h2>Informations trafic</h2>
+            <div>
+                <h2 id="etatTrafic">Chargement...</h2>
+                <p id="resumeTrafic">
+                    Récupération des informations trafic
+                </p>
+            </div>
 
-        <div id="trafic">Chargement...</div>
+            <span class="temps-reel">Temps réel</span>
 
-    </section>
+        </div>
+
+        <!-- Plan horizontal -->
+        <section class="carte-plan">
+
+            <h2>Votre position sur la ligne</h2>
+
+            <div class="directions-plan">
+                <span>← Mairie d'Issy</span>
+                <span>Mairie d'Aubervilliers →</span>
+            </div>
+
+            <div id="plan"></div>
+
+        </section>
+
+        <!-- Blocs inférieurs -->
+        <div class="informations-plan">
+
+            <section class="carte-information">
+
+                <h2>Prochains métros</h2>
+
+                <div class="passages-plan">
+                    <h3>Vers Mairie d'Aubervilliers</h3>
+                    <div id="quaiA" class="horaires-plan">
+                        Chargement...
+                    </div>
+                </div>
+
+                <div class="passages-plan">
+                    <h3>Vers Mairie d'Issy</h3>
+                    <div id="quaiB" class="horaires-plan">
+                        Chargement...
+                    </div>
+                </div>
+
+            </section>
+
+            <section class="carte-information">
+
+                <h2>Informations trafic</h2>
+
+                <div id="trafic">
+                    Chargement...
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
 
     <footer>
         Projet étudiant HETIC, non affilié à la RATP
