@@ -227,6 +227,129 @@ async function recupererStations() {
 
 
 // Horaires des métros
+// Récupération des prochains métros
+async function recupererHoraires(station) {
+
+    const quaiA = document.getElementById("quaiA");
+    const quaiB = document.getElementById("quaiB");
+
+    if ((!quaiA && !quaiB) || !station) return;
+
+    try {
+
+        const response = await fetch(
+            "/api/horaires?station=" + station
+        );
+
+        if (!response.ok) {
+            throw new Error("Erreur API horaires");
+        }
+
+        const data = await response.json();
+
+        const passages =
+            data.Siri.ServiceDelivery
+                .StopMonitoringDelivery[0]
+                .MonitoredStopVisit || [];
+
+        if (quaiA) quaiA.textContent = "";
+        if (quaiB) quaiB.textContent = "";
+
+        let compteurA = 0;
+        let compteurB = 0;
+
+        passages.sort((a, b) => {
+
+            return new Date(
+                a.MonitoredVehicleJourney.MonitoredCall
+                    .ExpectedDepartureTime
+            ) - new Date(
+                b.MonitoredVehicleJourney.MonitoredCall
+                    .ExpectedDepartureTime
+            );
+
+        });
+
+        passages.forEach(passage => {
+
+            const metro = passage.MonitoredVehicleJourney;
+
+            if (metro.LineRef?.value !== "STIF:Line::C01382:") {
+                return;
+            }
+
+            const destination =
+                metro.DestinationName?.[0]?.value;
+
+            const appel = metro.MonitoredCall;
+
+            const heure = new Date(
+                appel.ExpectedDepartureTime
+            );
+
+            if (isNaN(heure.getTime())) return;
+
+            const minutes = Math.max(
+                0,
+                Math.ceil((heure - Date.now()) / 60000)
+            );
+
+            const affichage =
+                appel.VehicleAtStop === true
+                    ? "À quai"
+                    : minutes + " min";
+
+            if (
+                destination === "Mairie d'Aubervilliers" &&
+                quaiA &&
+                compteurA < 2
+            ) {
+
+                const horaire = document.createElement("div");
+                horaire.textContent = affichage;
+
+                quaiA.appendChild(horaire);
+
+                compteurA++;
+            }
+
+            if (
+                destination === "Mairie d'Issy" &&
+                quaiB &&
+                compteurB < 2
+            ) {
+
+                const horaire = document.createElement("div");
+                horaire.textContent = affichage;
+
+                quaiB.appendChild(horaire);
+
+                compteurB++;
+            }
+
+        });
+
+        if (quaiA && compteurA === 0) {
+            quaiA.textContent = "Aucun passage annoncé";
+        }
+
+        if (quaiB && compteurB === 0) {
+            quaiB.textContent = "Aucun passage annoncé";
+        }
+
+    } catch (error) {
+
+        if (quaiA) {
+            quaiA.textContent = "Horaires indisponibles";
+        }
+
+        if (quaiB) {
+            quaiB.textContent = "Horaires indisponibles";
+        }
+
+        console.error(error);
+    }
+}
 // Correspondances de la station
 async function recupererCorrespondances(station) {
 
